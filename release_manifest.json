@@ -1,0 +1,18 @@
+{
+ "version": "v1.0",
+ "date": "2026-11-14",
+ "game": "Eternal Arcadia Legends (Japan) / GEAJ8P Rev 0 / GameCube (ISO)",
+ "asset": "Eternal_Arcadia_Legends_GC_KO_v1.0.xdelta",
+ "asset_size": 55983299,
+ "asset_sha256": "dc3dd2f13e7b691c6ad3d0754cf6278909a3cb75d7eb9a30aa1b1ef78763ba8e",
+ "xdelta_options": "xdelta3 -e -0 -S none -A (no compression, no secondary compression, no application header)",
+ "source_iso_size": 1459978240,
+ "source_iso_md5": "325f0955cfd8324b96ef56ddeb82f29f",
+ "source_iso_sha1": "bb06f5ba75a8e928a62f7b01c2b375b7e2693309",
+ "source_iso_sha256": "84b14eaf8c957654ba949fa94567f3a3c75bb8e8e007c33e2db0942ec21569ce",
+ "source_rvz_md5": "1688b32255ebe16790fce4675c403936",
+ "output_iso_size": 1459978240,
+ "output_iso_md5": "7493ac99653893c5871649835b5c3c44",
+ "output_iso_sha1": "8d49ee318ca29eb6f182507d105b7f4ab97e4d3e",
+ "output_iso_sha256": "b34fb44f2f39c695f9b8e952ce0df3bba473e84f792999da87837d63663dc645"
+}

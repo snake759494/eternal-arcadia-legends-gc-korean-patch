@@ -1,0 +1,29 @@
+# 게임 원본·산출물 (배포하지 않음)
+*.iso
+*.rvz
+*.xdelta
+ext/
+dec/
+tmp/
+shots/
+text/sct.json
+text/dol.json
+text/enemy.json
+text/texindex.json
+build_report*
+
+# 글꼴·외부 실행 파일·이미지
+*.ttf
+*.otf
+*.exe
+*.dll
+*.png
+fonts/
+tools/bin/
+tools/aklzc/bin/
+tools/aklzc/obj/
+
+# 파이썬
+__pycache__/
+*.pyc
+report.json
