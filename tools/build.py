@@ -15,7 +15,8 @@ ORIG = W + '/orig.iso'
 GAME = os.path.dirname(W)
 OUT_ISO = os.environ.get('OUT_ISO', W + '/Eternal Arcadia Legends (Japan) [KOR].iso')
 
-import hashlib
+import hashlib, itertools
+from concurrent.futures import ThreadPoolExecutor
 def H(s):  # translation key: no Japanese source text is shipped
     return hashlib.sha1(s.encode('utf8')).hexdigest()[:16]
 
@@ -78,12 +79,21 @@ def load_tr(prefix):
         out.update({int(k) if k.isdigit() else k: v for k, v in json.load(open(p, encoding='utf8')).items()})
     return out
 
-def recompress(raw, dst):
-    os.makedirs(TMP, exist_ok=True)
-    a, b = TMP + 'r.bin', TMP + 'r.z'
+POOL = ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2))
+_seq = itertools.count()
+
+def _recompress(raw, n):
+    a, b = TMP + 'r%d.bin' % n, TMP + 'r%d.z' % n
     open(a, 'wb').write(raw)
     subprocess.run([AKLZ, 'e', a, b], check=True)
-    return open(b, 'rb').read()
+    out = open(b, 'rb').read()
+    os.remove(a); os.remove(b)
+    return out
+
+def recompress(raw, dst):
+    """returns a future; main() collects the results"""
+    os.makedirs(TMP, exist_ok=True)
+    return POOL.submit(_recompress, raw, next(_seq))
 
 def collect_chars(strings):
     cs = set()
@@ -167,12 +177,16 @@ def main(test=False):
     files.update(patch_enemy(enc, etr, report))
     for rel, raw in texpatch.apply().items():
         files[rel] = recompress(raw, None) if os.path.exists(DEC + rel) else raw
+    files = {k: v if isinstance(v, (bytes, bytearray)) else v.result() for k, v in files.items()}
     dol = patch_dol(enc, report)
     print('hangul', len(chars), 'files', len(files), 'over', sum(1 for r in report if r[0] == 'OVER'))
     json.dump(report, open(W + '/report.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
-    for k in list(files):
-        n = os.path.getsize(EXT + k)
-        if len(files[k]) < n: files[k] = files[k] + b'\0' * (n - len(files[k]))
+    # Never pad AKLZ files: the game's unpacker stops at the end of the *file*, not at the unpacked size,
+    # so trailing zeros are decoded as extra matches and written past the buffer (issue #1).
+    for k, v in files.items():  # the game may read into fixed-size buffers: in-memory size must never grow
+        o = open(EXT + k, 'rb').read(16)
+        if o[:4] == b'AKLZ': assert v[:4] == b'AKLZ' and v[12:16] == o[12:16], 'unpacked size changed: ' + k
+        else: assert len(v) == os.path.getsize(EXT + k), 'raw size changed: ' + k
     iso.build(ORIG, OUT_ISO, files, dol)
     subprocess.run([sys.executable, W + '/tools/patch_extra2.py', OUT_ISO], check=True)  # enemy cards, ship plates, captions
     print('built', OUT_ISO)

@@ -28,11 +28,18 @@ def work(n):
         t = W + '/tmp/%d' % os.getpid(); open(t + '.bin', 'wb').write(b2)
         subprocess.run([A, 'e', t + '.bin', t + '.z'], check=True); b2 = open(t + '.z', 'rb').read()
     return n, b2, k
+def has_target(n):
+    """cheap pre-filter on the already unpacked original: does this file hold any target texture?"""
+    p = W + '/dec/' + n
+    if not os.path.exists(p): p = W + '/ext/files/' + n
+    b = open(p, 'rb').read()
+    return any(extra2.thash(b, t) in J for t in gvr.find(b))
 if __name__ == '__main__':
     os.makedirs(W + '/tmp', exist_ok=True)
     f = open(K, 'rb'); _, _, fst, p = iso.read_fst(f); f.close()
     names = [n for n in p if n.split('/')[0] in ('bchara', 'field', 'battle', 'beff', 'title', 'ending')]
-    with Pool(12, initializer=init) as pl: res = pl.map(work, names, chunksize=4)
+    init(); names = [n for n in names if has_target(n)]; F.close()
+    with Pool(max(1, (os.cpu_count() or 2) - 1), initializer=init) as pl: res = pl.map(work, names, chunksize=2)
     files = {n: b for n, b, k in res if b}
     print('files', len(files), 'textures', sum(k for n, b, k in res))
     iso.build(K, W + '/tmp/new.iso', files)

@@ -8,11 +8,11 @@ GameCube 일본판 **이터널 아르카디아 레전드(エターナルアル�
 - **화면 그림 글자:** 타이틀·오프닝 로고, 주의 화면, 세계 지도, 발견물, 전투 명령, 함선 이름판·인물 소개 카드, 오프닝·엔딩 자막, 엔딩 스태프 페이지, 게임 목록 배너 그림
 - **게임 글꼴:** 번역에 쓰인 한글 1,277자를 나눔스퀘어네오로 새로 그렸습니다
 
-현재 배포판은 **v1.0 (2026-11-14)**입니다.
+현재 배포판은 **v1.1 (2026-12-20)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/eternal-arcadia-legends-gc-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
-릴리즈에 첨부한 파일은 한글패치 **Eternal_Arcadia_Legends_GC_KO_v1.0.xdelta** 하나입니다.
+릴리즈에 첨부한 파일은 한글패치 **Eternal_Arcadia_Legends_GC_KO_v1.1.xdelta** 하나입니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 디스크 이미지와 패치를 적용한 디스크 이미지
@@ -38,13 +38,13 @@ GitHub가 자동으로 만드는 Source code ZIP/TAR는 저장소 소스를 압�
 | 원본 ISO SHA-1 | `bb06f5ba75a8e928a62f7b01c2b375b7e2693309` |
 | 원본 ISO SHA-256 | `84b14eaf8c957654ba949fa94567f3a3c75bb8e8e007c33e2db0942ec21569ce` |
 | (참고) RVZ로 받은 경우 RVZ MD5 | `1688b32255ebe16790fce4675c403936` |
-| xdelta 파일 크기 | 55,983,299 바이트 |
-| xdelta SHA-256 | `dc3dd2f13e7b691c6ad3d0754cf6278909a3cb75d7eb9a30aa1b1ef78763ba8e` |
+| xdelta 파일 크기 | 55,988,476 바이트 |
+| xdelta SHA-256 | `156c511ad8688f343689c6015f08ee149e9d76d87a423be8b5df980227da81eb` |
 | 적용 결과 ISO 크기 | 1,459,978,240 바이트 |
-| 적용 결과 ISO SHA-1 | `8d49ee318ca29eb6f182507d105b7f4ab97e4d3e` |
-| 적용 결과 ISO SHA-256 | `b34fb44f2f39c695f9b8e952ce0df3bba473e84f792999da87837d63663dc645` |
+| 적용 결과 ISO SHA-1 | `9ffd4cbacfa94acfab02bdc8f92b6a90d063c7a0` |
+| 적용 결과 ISO SHA-256 | `1a2bbdfe8cfb238874be41d78fc9e766bcd9b633befc0aafd53306bb546f96db` |
 
-원본 게임 파일은 사용자가 직접 준비해야 합니다.
+원본 게임 파일은 사용자가 직접 준비해야 합니다. v1.0을 쓰던 분도 **원본 ISO에** v1.1을 새로 적용해야 합니다. v1.0에는 오프닝 데모에서 멈추는 문제가 있으니 꼭 바꿔 주세요.
 
 ## 패치 적용 방법
 
@@ -71,7 +71,7 @@ Get-FileHash -Algorithm MD5 -LiteralPath '.\Eternal Arcadia Legends (Japan).iso'
 
 ### 3. xdelta UI로 적용
 
-1. 릴리즈에서 `Eternal_Arcadia_Legends_GC_KO_v1.0.xdelta`를 받습니다.
+1. 릴리즈에서 `Eternal_Arcadia_Legends_GC_KO_v1.1.xdelta`를 받습니다.
 2. xdelta3 패치를 지원하는 도구에서 **Apply Patch** 기능을 엽니다.
 3. **Patch**에는 xdelta 파일을, **Source File**에는 해시가 일치하는 원본 `.iso`를 선택합니다.
 4. **Output File**에는 새 파일 이름을 지정합니다(예: `Eternal Arcadia Legends (Korean).iso`).
@@ -81,7 +81,7 @@ xdelta는 호환성을 위해 압축·2차 압축·파일 경로 헤더 없이 �
 ### 명령줄로 적용
 
 ```powershell
-.\xdelta3.exe -d -s '.\Eternal Arcadia Legends (Japan).iso' '.\Eternal_Arcadia_Legends_GC_KO_v1.0.xdelta' '.\Eternal Arcadia Legends (Korean).iso'
+.\xdelta3.exe -d -s '.\Eternal Arcadia Legends (Japan).iso' '.\Eternal_Arcadia_Legends_GC_KO_v1.1.xdelta' '.\Eternal Arcadia Legends (Korean).iso'
 ```
 
 결과 ISO는 Dolphin에서 그대로 실행하거나, 원하면 다시 RVZ로 변환해 보관해도 됩니다.
@@ -114,8 +114,8 @@ xdelta는 호환성을 위해 압축·2차 압축·파일 경로 헤더 없이 �
 - 수위 표시 등 몇몇 문자열에는 원래 글꼴의 한자(高·中·低)가 그대로 남아 있습니다.
 
 **확인 범위**
-- Dolphin에서 타이틀과 오프닝(날아드는 로고, 자막)을 직접 실행해 확인했습니다.
-- 본편 이벤트, 전투, 엔딩은 데이터와 텍스처가 한국어로 바뀐 것과 칸 넘침이 없는 것(0건)만 확인했습니다.
+- Dolphin에서 타이틀, 오프닝 데모 전체, 새 게임의 프롤로그 앞부분을 직접 실행해 확인했습니다.
+- 그 뒤의 본편 이벤트, 전투, 엔딩은 데이터와 텍스처가 한국어로 바뀐 것과 칸 넘침이 없는 것(0건)만 확인했습니다.
 - 실기 GameCube에서의 동작은 확인하지 못했습니다.
 
 문제가 있으면 이슈로 알려 주세요.

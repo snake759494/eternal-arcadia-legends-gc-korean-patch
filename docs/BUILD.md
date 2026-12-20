@@ -30,13 +30,14 @@ python tools/build.py
 - 대사·적 이름·실행파일 문자열·글꼴·그림 글자를 바꾸고, 원본 ISO를 복사해 바뀐 파일을 다시 써 넣어 `Eternal Arcadia Legends (Japan) [KOR].iso`를 만듭니다.
   - 출력 경로는 환경 변수 `OUT_ISO`로 바꿀 수 있습니다.
   - 마지막에 `tools/patch_extra2.py`가 적 이름 카드·함선 이름판·자막 텍스처를 ISO 안의 모든 사본에 적용합니다.
-- 칸 크기를 넘는 문장이 있으면 보고서에 `OVER`/`DOLOVER`/`ENOVER`로 나옵니다. v1.0은 0건입니다.
+- 칸 크기를 넘는 문장이 있으면 보고서에 `OVER`/`DOLOVER`/`ENOVER`로 나옵니다. v1.1은 0건입니다.
+- `python tools/check_iso.py <결과 ISO>`로 바뀐 파일의 크기와 압축 상태를 검사합니다. 마지막 줄이 `bad 0`이어야 합니다.
 - 결과 ISO의 SHA-1이 `README.md` 표의 값과 같으면 배포판과 같습니다.
 
 ## 배포 파일 만들기
 
 ```powershell
-xdelta3 -e -0 -S none -A -s orig.iso 'Eternal Arcadia Legends (Japan) [KOR].iso' Eternal_Arcadia_Legends_GC_KO_v1.0.xdelta
+xdelta3 -e -0 -S none -A -s orig.iso 'Eternal Arcadia Legends (Japan) [KOR].iso' Eternal_Arcadia_Legends_GC_KO_v1.1.xdelta
 ```
 
 ## 테스트 도구

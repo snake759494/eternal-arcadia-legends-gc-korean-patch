@@ -27,3 +27,7 @@ tools/aklzc/obj/
 __pycache__/
 *.pyc
 report.json
+
+# 에뮬레이터 테스트 흔적
+dolphin_user/
+dsu.log

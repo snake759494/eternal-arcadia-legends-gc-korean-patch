@@ -9,6 +9,10 @@ W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from fontpath import F as _F
 FONT = _F('NanumSquareNeo-cBd.ttf')
 
+# main.dol reads FontData.jp into a fixed 0xE3860-byte heap block (constant at 0x801E35BC).
+# A larger file overwrites the next heap block and crashes the game later (issue #1).
+MAX_SIZE = 931936
+
 def slot_codes():
     """SJIS codes usable for Hangul (level-1 kanji area present in FontData)."""
     out = []
@@ -31,7 +35,8 @@ def render(ch, font, ss=4):
     d.text((x, y), ch, fill=255, font=font)
     a = np.array(im.resize((24, 24), Image.LANCZOS), np.float32) / 255.0
     a = np.clip(a * 1.15, 0, 1)
-    return [int(round(v * 15)) for v in a.flatten()]
+    # drop the faintest level (1/15, invisible) so that glyphs RLE-pack better and the file fits MAX_SIZE
+    return [0 if v == 1 else v for v in (int(round(x * 15)) for x in a.flatten())]
 
 def rle(d):
     out = bytearray(); i = 0
@@ -66,4 +71,8 @@ def build(chars, src_path, ss=4, size=20.5):
         struct.pack_into('>HHI', out, 0x50 + 8 * i, fl2, sz2, base + len(data))
         data += g
         while len(data) % 2: data.append(0)
-    return bytes(out + data), cmap
+    out += data
+    assert len(out) <= MAX_SIZE, 'FontData.jp too large: %d > %d' % (len(out), MAX_SIZE)
+    used = len(out); out += bytes(MAX_SIZE - used)   # keep the original file size
+    print('FontData.jp %d / %d bytes' % (used, MAX_SIZE))
+    return bytes(out), cmap
